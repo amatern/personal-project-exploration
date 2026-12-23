@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asterisk, a dead language</title>
+<meta name="claude:search" content="A puzzle game of historical linguistics. You compare words in three invented sister languages, work out the sound laws that separated them, reconstruct the lost mother tongue, catch the borrowed word and deduce where its speakers lived. Laid out as a philologist's comparative table.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="star" aria-hidden="true">*</div>
+    <div>
+      <h1>Asterisk</h1>
+      <p class="lede">Three peoples speak three languages that were once one. Nobody wrote the old one down. Work out what it sounded like.</p>
+    </div>
+  </header>
+
+  <details id="how">
+    <summary>How to reconstruct a word nobody ever wrote</summary>
+    <div class="how">
+      <p>Sounds do not drift one word at a time. When a sound changes in a language, it changes <em>in every word where the conditions are met</em>. So the differences between sister languages follow rules, and rules can be run backwards.</p>
+      <table class="demo">
+        <caption>A worked example, not from your puzzle</caption>
+        <thead><tr><th>meaning</th><th>Ona</th><th>Ebi</th><th>ancestor</th></tr></thead>
+        <tbody>
+          <tr><td>milk</td><td>čina</td><td>kina</td><td class="proto">*kina</td></tr>
+          <tr><td>salt</td><td>čipa</td><td>kiba</td><td class="proto">*kipa</td></tr>
+          <tr><td>root</td><td>kopa</td><td>koba</td><td class="proto">*kopa</td></tr>
+        </tbody>
+      </table>
+      <p>Ona has <b>č</b> only before <b>i</b>, so it probably turned <code>k &gt; č / _i</code>. Ebi has <b>b</b> only between vowels, so it probably turned <code>p &gt; b / V_V</code>. Undo both and one ancestor explains everything. The asterisk says: nobody ever saw this word, but it must have been there.</p>
+      <p>Your task has three parts. <b>Reconstruct</b> each word and press Enter. <b>Catch the one borrowed word</b>, which arrived after the family split and obeys no law. Then <b>say where the ancestors lived</b>, judging only by words they really had.</p>
+      <p>Each language changed by its own laws, applied in a fixed order. Order matters: a sound created by one law can be caught by a later one.</p>
+      <p><b>A promise of fair play.</b> On Apprentice and Philologist, any two sounds the ancestor kept apart are confused by at most one of the three sisters. When one sister merges what the other two distinguish, believe the two. Neogrammarian only mostly keeps this promise.</p>
+    </div>
+  </details>
+
+  <nav class="bar" aria-label="Puzzle">
+    <label>Difficulty
+      <select id="level">
+        <option value="1">Apprentice (2 laws each)</option>
+        <option value="2">Philologist (3 laws each)</option>
+        <option value="3">Neogrammarian (4 laws each)</option>
+      </select>
+    </label>
+    <label>Family no. <input id="seed" type="number" min="1" max="999999" inputmode="numeric"></label>
+    <button id="random" type="button">Find another family</button>
+    <button id="reset" type="button" class="quiet">Start this one over</button>
+  </nav>
+
+  <p id="loading" role="status">Digging up a language family…</p>
+
+  <div id="game" hidden>
+    <section class="inventory" aria-label="What is known about the ancestor">
+      <p><span class="k">The ancestor’s consonants</span> <span class="sounds" id="inv-c"></span></p>
+      <p><span class="k">Its vowels</span> <span class="sounds" id="inv-v"></span></p>
+      <p><span class="k">Its word shapes</span> CV, CVCV, VCV, CVC, or CVCCV where the first of the pair is n m l r s and the second p t k b d g m n. No sound is doubled.</p>
+    </section>
+
+    <div class="keys" id="keys" aria-label="Insert a special letter">
+      <span class="k">Special letters</span>
+      <button type="button" data-ch="š">š</button>
+      <button type="button" data-ch="č">č</button>
+      <button type="button" data-ch="ö">ö</button>
+      <button type="button" data-ch="ü">ü</button>
+      <span class="tip">or type sh, ch, o:, u:</span>
+    </div>
+
+    <section aria-label="Comparative table">
+      <div class="progress" id="progress" role="status"></div>
+      <div class="table" id="table"></div>
+      <div class="actions">
+        <button type="button" id="reveal-word" class="quiet">Give me one word</button>
+      </div>
+    </section>
+
+    <section class="notebook">
+      <h2>Your notebook of laws</h2>
+      <p>Write the laws you suspect, one per line, in the order they happened. They run on your reconstructions, and the results appear under each attested word: <span class="ok">green if they match</span>, <span class="no">red if they don’t</span>.</p>
+      <p class="syntax"><code>k &gt; č / _i</code> before i · <code>{p,t} &gt; {b,d} / V_V</code> between vowels · <code>s &gt; h / #_</code> at the start · <code>V &gt; 0 / VC_#</code> vanishes at the end · <code>V</code> any vowel · <code>C</code> any consonant · <code>0</code> nothing</p>
+      <div class="pages" id="pages"></div>
+    </section>
+
+    <section id="finale" hidden>
+      <h2>Where did the ancestors live?</h2>
+      <p>Only words that go back to the mother tongue count as evidence.</p>
+      <div class="homes" id="homes"></div>
+      <p id="home-msg" role="status"></p>
+      <div id="epilogue" hidden></div>
+    </section>
+  </div>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
